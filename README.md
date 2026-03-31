@@ -41,8 +41,7 @@
 | **Database & Vector Search** | Supabase (`pgvector`, PostgreSQL RPC functions) |
 | **LLM Inference** | Groq API (`llama-3.3-70b-versatile`) |
 
-
-# RAG AI Chatbot
+## 💭 Use Case
 
 A **Retrieval-Augmented Generation (RAG) chatbot** built with Next.js (App Router), Supabase (with pgvector), and Groq or Cohere as the LLM backend.  
 > Ask questions about your own documents, website, portfolio, or any embedded dataset with efficient semantic search and verifiable source citations.
@@ -156,17 +155,16 @@ npm install
 
 Create `.env` (or `.env.local`) with:
 
-```
-# SUPABASE
-SUPABASE_URL=your-supabase-url
-SUPABASE_KEY=your-supabase-service-role-key
+```ini
+# Supabase Configuration
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
 
-# RAG Model Provider (choose one)
-COHERE_API_KEY=your-cohere-api-key
-GROQ_API_KEY=your-groq-api-key
+# Cohere API (Embeddings)
+COHERE_API_KEY=your_cohere_api_key
 
-# (For OpenAI, if you switch later)
-# OPENAI_API_KEY=your-openai-api-key
+# Groq API (LLM Inference)
+GROQ_API_KEY=your_groq_api_key
 ```
 
 > **For production:** Set these in Vercel Dashboard’s “Environment Variables”—never commit keys.
@@ -278,127 +276,20 @@ Is farhankhan0986 a good developer?
 
 ## 📄 License
 
-MIT
+This project is open source and available under the ISC License.
 
 ---
 
-> Star or fork this repo if you found it useful!  
-> PRs for new LLM backends, prompt optimizations, or chunking improvements are welcome.
+## 👤 Author
+
+Name: Farhan Abid
+
+
+Email: farhankhan080304@gmail.com 
+
+GitHub: `@farhankhan0986`
 
 
 <div align="center">
-
-# 🤖 Web Chatbot RAG System
-**A full-stack Retrieval-Augmented Generation (RAG) conversational agent built with Next.js, Groq, Cohere, and Supabase.**
-
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-pgvector-3ECF8E?style=flat-square&logo=supabase)](https://supabase.com/)
-[![Cohere](https://img.shields.io/badge/Cohere-Embeddings-3959A8?style=flat-square)](https://cohere.com/)
-[![Groq](https://img.shields.io/badge/Groq-Llama_3.3-F55036?style=flat-square)](https://groq.com/)
-
----
-
-![UI Preview](https://img.shields.io/badge/UI_Preview-Chatbot-amber?style=for-the-badge)
-
+If you found this project helpful, please consider giving it a ⭐
 </div>
-
-## 📖 Overview
-
-**Web Chatbot RAG** is a highly intelligent, specialized chatbot designed to converse with users naturally based on custom knowledge bases. It uses **Retrieval-Augmented Generation (RAG)** to scrape websites, chunk their text, embed the knowledge using Cohere, store it in Supabase (pgvector), and finally generate accurate, context-aware answers using the blazing-fast Groq inference API & Llama-3.3-70b.
-
-## ✨ Features
-
-- **🕸️ Automated Web Scraping & Ingestion**: Give it a URL, and it scrapes and cleans the content using `cheerio`.
-- **🧩 Smart Text Chunking**: Breaks large documents into smaller semantic chunks for highly relevant similarity search.
-- **🧠 Advanced Embeddings**: Uses `Cohere` (`embed-english-v3.0`) for high-quality semantic vector embeddings.
-- **🗄️ Vector Database**: Backed by `Supabase` and `pgvector` to store chunks and perform blazing-fast cosine similarity searches (`top-K`).
-- **⚡ Ultra-Fast LLM Inference**: Powered by `Groq` API running `Llama-3.3-70b-versatile` to answer queries naturally.
-- **🎭 Human-Like Persona**: System prompt engineering ensures the chatbot handles greetings and small talk natively, hiding all mechanical RAG operations conceptually behind the scenes.
-- **🎨 Beautiful UI**: Crafted using modern Next.js 16 App Router and styled with TailwindCSS v4 to provide a sleek chat interface.
-
-## 🏗️ Architecture Stack
-
-| Concept | Technology |
-|---|---|
-| **Framework** | Next.js 16 (App Router), React 19 |
-| **Styling** | TailwindCSS v4 |
-| **Scraping** | `cheerio` |
-| **Embeddings** | Cohere API (`embed-english-v3.0`) |
-| **Database & Vector Search** | Supabase (`pgvector`, PostgreSQL RPC functions) |
-| **LLM Inference** | Groq API (`llama-3.3-70b-versatile`) |
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-You need API keys and instances for the following services:
-- **[Supabase](https://supabase.com/)**: Set up a new project and enable the `pgvector` extension.
-- **[Cohere](https://dashboard.cohere.com/)**: For generating vector embeddings.
-- **[Groq](https://console.groq.com/)**: For executing LLM inference.
-
-### 1. Clone & Install dependencies
-
-```bash
-git clone https://github.com/farhankhan0986/web-chatbot-rag.git
-cd web-chatbot-rag
-npm install
-```
-
-### 2. Environment Variables
-
-Create a `.env` file in the root of the project with the following keys:
-
-```ini
-# Supabase Configuration
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
-
-# Cohere API (Embeddings)
-COHERE_API_KEY=your_cohere_api_key
-
-# Groq API (LLM Inference)
-GROQ_API_KEY=your_groq_api_key
-```
-
-### 3. Setup Database (Supabase)
-
-You will need to run migrations or manual SQL in your Supabase project to generate the tables and RPC search function (`match_website_embeddings`). 
-It requires creating a table for websites, a table to hold chunks/embeddings (`vector` data type), and a PL/pgSQL function to execute cosine similarity matching.
-
-### 4. Run the Development Server
-
-```bash
-npm run dev
-```
-
-Visit `http://localhost:3000` to interact with the RAG Chatbot UI!
-
-## 🔌 API Endpoints
-
-- **`POST /api/ingest`**: Provide a JSON body `{ "url": "https://example.com" }`. The system will scrape the URL, chunk the content, create embeddings via Cohere, and store them in Supabase.
-- **`POST /api/ask`**: Provide a JSON body `{ "question": "Your question here" }`. The system embeds the query, retrieves the top 5 closest chunks from Supabase, and passes them as hidden context to Groq to generate a conversational response.
-
-## 📂 Project Structure
-
-```text
-web-chatbot-rag/
-├── app/
-│   ├── page.js                 # Main Chat UI component
-│   └── api/
-│       ├── ask/route.js        # RAG Search + Groq LLM Endpoint
-│       └── ingest/route.js     # Web scraping + Chunking + Embedding ingestion
-├── lib/
-│   ├── chunker.js              # Logic to split text into optimal chunks
-│   ├── embedding.js            # Calls Cohere API for vectors
-│   ├── retrieve.js             # Calls Supabase RPC for Top-K matching
-│   ├── scraper.js              # Cheerio-based web scraping
-│   └── supabase.js             # Supabase client initialization
-├── .env                        # Local secrets
-└── package.json                # Project dependencies
-```
-
-## 📜 License
-
-Created by **Farhan Khan**. Feel free to use and adapt this project for your own RAG pipeline systems.
