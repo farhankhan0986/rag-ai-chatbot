@@ -58,6 +58,8 @@ export default function Home() {
   };
 
   return (
+    <>
+    <DisclaimerModal />
     <div className="flex flex-col justify-center items-center bg-gray-950 min-h-screen font-sans selection:bg-purple-500/30">
 
       {/* Background ambient glows */}
@@ -69,7 +71,7 @@ export default function Home() {
         {/* Header */}
         <div className="flex items-center gap-3 px-6 py-3 mb-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
           <Cpu className="w-5 h-5 text-purple-400" />
-          <h1 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent tracking-wide">
+          <h1 className="text-xl font-bold bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent tracking-wide">
             RAG AI CHATBOT
           </h1>
         </div>
@@ -175,6 +177,71 @@ export default function Home() {
           </div>
         </div>
       </main>
+    </div>
+    </>
+  );
+}
+
+
+function DisclaimerModal() {
+  const [open, setOpen] = useState(true);
+
+  // Prevent scroll when modal open
+  useEffect(() => {
+    if (open) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed z-50 inset-0 bg-black/60 flex items-center justify-center backdrop-blur-md">
+      <div className="bg-gray-900/90 border border-white/10 max-w-md w-full mx-4 rounded-3xl shadow-2xl p-6 md:p-8 relative flex flex-col gap-4 max-h-[85vh] overflow-y-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <button
+          onClick={() => setOpen(false)}
+          className="absolute right-5 top-5 cursor-pointer text-gray-400 hover:text-white text-2xl transition-colors duration-200"
+          aria-label="Close disclaimer"
+        >
+          &times;
+        </button>
+        
+        <div className="mb-2 bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent font-bold text-2xl text-center">
+          About this AI Chatbot
+        </div>
+        
+        <p className="text-sm text-gray-300 leading-relaxed">
+          <b className="text-white">Welcome!</b> This is a <b className="text-white">Retrieval-Augmented Generation (RAG)</b> AI chatbot.
+        </p>
+        
+        <p className="text-sm text-gray-300 leading-relaxed">
+          <span className="font-semibold text-purple-400">What’s different?</span> Unlike ordinary AI chatbots that guess based on general training, <span className="font-semibold text-white">RAG bots search real documents</span> and use those results as “grounded” context to give factual, verifiable answers.
+        </p>
+        
+        <div className="text-sm text-gray-300 leading-relaxed">
+          <b className="text-white mb-2 block">Behind the Scenes (The Pipeline):</b>
+          <ol className="list-decimal ml-5 flex flex-col gap-2">
+            <li><b className="text-white">Scraper & Chunker:</b> Raw websites are scraped using <span className="text-blue-400">Cheerio</span> and split into intelligent, readable text chunks.</li>
+            <li><b className="text-white">Vector Embeddings:</b> Those chunks are passed through <span className="text-purple-400">Cohere</span> to create mathematical representations (vectors), which are stored in a <span className="text-green-400">Supabase pgvector</span> database.</li>
+            <li><b className="text-white">Semantic Retrieval:</b> Your question is vectorized to find the most mathematically relevant context chunks in the database in milliseconds.</li>
+            <li><b className="text-white">Generation:</b> <span className="text-orange-400">Groq (Llama-3.3-70b)</span> reads those specific chunks and forms a natural answer <b className="text-purple-400">based strictly on the retrieved data</b>.</li>
+          </ol>
+        </div>
+        
+        <p className="text-xs text-gray-400 leading-relaxed bg-white/5 p-4 rounded-2xl border border-white/10 mt-2">
+          <span className="text-blue-400 font-semibold mb-1 block">Note</span>
+          The AI cannot answer outside the indexed dataset. For best results, ask about the content currently embedded.
+        </p>
+        
+        <div className="mt-4 flex justify-center w-full">
+          <button
+            onClick={() => setOpen(false)}
+            className="w-full bg-purple-600 cursor-pointer hover:bg-purple-500 text-white font-medium rounded-xl py-3 px-5 transition-all duration-200 active:scale-95 shadow-lg shadow-purple-900/50 outline-none"
+          >
+            I Understand
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
