@@ -69,6 +69,5 @@ Now answer the question.`;
 //   });
 
 }
-// Example usage:
 const userQuestion = "Is farhakhan0986 a good developer? Evaluate just by the project or repositories he has";
 askRAG(userQuestion).catch(console.error);
