@@ -12,15 +12,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "RAG AI Chatbot",
-  description: "RAG AI Chatbot",
+  title: "Farhan's AI Assistant",
+  description:
+    "Ask anything about Farhan Khan — powered by RAG: real document retrieval via Cohere embeddings, Supabase pgvector, and Groq Llama-3.3-70b.",
+  keywords: ["RAG", "AI", "chatbot", "Farhan Khan", "Retrieval-Augmented Generation"],
+  authors: [{ name: "Farhan Khan", url: "https://github.com/farhankhan0986" }],
+  openGraph: {
+    title: "Farhan's AI Assistant",
+    description: "A RAG-powered AI chatbot that answers questions about Farhan Khan using real indexed documents.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
